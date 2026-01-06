@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBOX - Seu treino, organizado. Sua evolução, visível.</title>
+    <meta name="description"
+        content="O MBOX é o aplicativo que transforma sua ficha de treino em uma experiência digital simples, visual e eficiente.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="assets/image1.jpg">
+    <meta name="theme-color" content="#121212">
+    <style>
+        :root {
+            --primary-green: #2ecc71;
+            --primary-green-hover: #27ae60;
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --bg-lighter: #2a2a2a;
+            --text-white: #ffffff;
+            --text-gray: #b3b3b3;
+            --font-main: 'Inter', sans-serif;
+            --border-radius: 12px;
+            --container-width: 1200px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            letter-spacing: -1px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--text-white);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--primary-green);
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-gradient {
+            color: var(--primary-green);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-green);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-green-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.3);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--primary-green);
+            color: var(--primary-green);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(46, 204, 113, 0.1);
+            color: var(--text-white);
+        }
+
+        .btn-lg {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+        }
+
+        .btn-sm {
+            padding: 8px 20px;
+            font-size: 0.9rem;
+        }
+
+        .navbar {
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-green);
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            border-radius: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a:not(.btn) {
+            font-size: 1rem;
+            color: var(--text-white);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:not(.btn):hover {
+            color: var(--primary-green);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            color: var(--text-white);
+            cursor: pointer;
+        }
+
+        .hero {
+            padding-top: 140px;
+            padding-bottom: 80px;
+            position: relative;
+            overflow: hidden;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            margin-bottom: 25px;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+        }
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .mockup-front {
+            width: 280px;
+            border-radius: 20px;
+            box-shadow: -20px 20px 60px rgba(0, 0, 0, 0.5);
+            z-index: 2;
+            border: 4px solid var(--bg-card);
+            transform: rotate(-5deg);
+            transition: var(--transition);
+        }
+
+        .mockup-back {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            width: 260px;
+            border-radius: 20px;
+            opacity: 0.6;
+            z-index: 1;
+            transform: rotate(10deg) scale(0.9);
+            filter: brightness(0.5);
+        }
+
+        .hero:hover .mockup-front {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        .hero-bg-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(46, 204, 113, 0.15) 0%, rgba(18, 18, 18, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            max-width: 700px;
+            margin: 0 auto 60px;
+            font-size: 1.2rem;
+        }
+
+        .bg-card {
+            background-color: var(--bg-card);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .step-card {
+            padding: 30px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .step-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-green);
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.5rem;
+            margin: 0 auto 20px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-item {
+            background-color: var(--bg-lighter);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 15px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .feature-item:hover {
+            border-color: var(--primary-green);
+            background-color: var(--bg-card);
+        }
+
+        .feature-item i {
+            width: 32px;
+            height: 32px;
+            color: var(--primary-green);
+        }
+
+        .feature-item span {
+            font-weight: 500;
+            color: var(--text-white);
+        }
+
+        .audience-content {
+            background-color: var(--bg-card);
+            padding: 60px;
+            border-radius: 20px;
+            border-left: 5px solid var(--primary-green);
+        }
+
+        .check-list {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .check-list li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+            color: var(--text-white);
+        }
+
+        .check-list li i {
+            color: var(--primary-green);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .benefit-card {
+            background: linear-gradient(145deg, var(--bg-lighter), var(--bg-card));
+            padding: 40px;
+            border-radius: var(--border-radius);
+            border-top: 3px solid transparent;
+            transition: var(--transition);
+        }
+
+        .benefit-card:hover {
+            border-color: var(--primary-green);
+            transform: translateY(-5px);
+        }
+
+        .reviews-placeholder {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .review-card {
+            background-color: var(--bg-lighter);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            font-style: italic;
+        }
+
+        .review-card cite {
+            display: block;
+            margin-top: 15px;
+            font-weight: 600;
+            color: var(--primary-green);
+            font-style: normal;
+        }
+
+        .cta-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9));
+            background-size: cover;
+            background-position: center;
+            background-color: var(--bg-card);
+            padding: 120px 0;
+        }
+
+        .cta-btns {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        footer {
+            padding: 60px 0;
+            background-color: #000;
+            border-top: 1px solid var(--bg-lighter);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .footer-logo-img {
+            height: 30px;
+            filter: grayscale(100%);
+            opacity: 0.7;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-green);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+
+        .footer-social a {
+            color: var(--text-white);
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            color: var(--primary-green);
+        }
+
+        @media (max-width:992px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-btns {
+                justify-content: center;
+            }
+
+            .hero-image {
+                margin-top: 50px;
+            }
+
+            .check-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width:768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .reviews-placeholder {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content p {
+                margin: 0 auto 30px;
+            }
+
+            .mockup-front {
+                width: 220px;
+            }
+
+            .mockup-back {
+                width: 200px;
+                right: 20px;
+            }
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128c7e;
+            transform: scale(1.1);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+        }
+
+        .whatsapp-float svg {
+            margin-top: 2px;
+            width: 35px;
+            height: 35px;
+        }
+    </style>
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container"><a href="#" class="logo"><img src="assets/image2.jpg" alt="MBOX Logo" class="logo-img"
+                    width="40" height="62"></a>
+            <div class="nav-links"><a href="#how-it-works">Como funciona</a><a href="#features">Funcionalidades</a><a
+                    href="#benefits">Benefícios</a><a href="#cta" class="btn btn-primary btn-sm">Baixar o App</a></div>
+            <div class="mobile-menu-btn" aria-label="Menu"><i data-lucide="menu"></i></div>
+        </div>
+    </nav>
+    <header class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h1>Seu treino, organizado.<br><span class="text-gradient">Sua evolução, visível.</span></h1>
+                <p>O MBOX é o aplicativo que transforma sua ficha de treino em uma experiência digital simples, visual e
+                    eficiente. Tudo o que você precisa para treinar melhor, em um só lugar.</p>
+                <div class="hero-btns"><a href="#" class="btn btn-primary">Baixar o app</a><a href="#about"
+                        class="btn btn-outline">Conhecer o MBOX</a></div>
+            </div>
+            <div class="hero-image"><img src="assets/image1.jpg" alt="App MBOX - Tela de Treino" class="mockup-front"
+                    width="280" height="607" fetchpriority="high"><img src="assets/image3.jpg"
+                    alt="App MBOX - Tela de Exercícios" class="mockup-back" width="260" height="564"></div>
+        </div>
+        <div class="hero-bg-glow"></div>
+    </header>
+    <section id="about" class="section bg-card">
+        <div class="container text-center">
+            <h2 class="section-title">Sobre o MBOX</h2>
+            <p class="section-subtitle">O MBOX foi criado para quem quer treinar com mais clareza, controle e
+                constância. Chega de fichas de papel, anotações perdidas ou dúvidas durante o treino.</p>
+            <p class="section-description">Com o MBOX, você acompanha cada exercício, registra cargas e repetições,
+                controla o tempo de descanso e visualiza sua evolução ao longo do tempo, tudo direto no celular.</p>
+        </div>
+    </section>
+    <section id="how-it-works" class="section">
+        <div class="container">
+            <h2 class="section-title text-center">Como o MBOX funciona</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-icon">1</div>
+                    <h3>Receba sua ficha</h3>
+                    <p>Seu treino fica organizado por letras, dias da semana e exercícios.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">2</div>
+                    <h3>Execute com orientação</h3>
+                    <p>Veja exatamente como fazer cada exercício com imagens claras e intuitivas.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">3</div>
+                    <h3>Registre seu desempenho</h3>
+                    <p>Anote séries, repetições, cargas e acompanhe seu progresso a cada treino.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-icon">4</div>
+                    <h3>Acompanhe sua evolução</h3>
+                    <p>Visualize quantos treinos foram realizados e mantenha a constância.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="features" class="section bg-card">
+        <div class="container">
+            <h2 class="section-title text-center">Funcionalidades Principais</h2>
+            <div class="features-grid">
+                <div class="feature-item"><i data-lucide="smartphone"></i><span>Ficha de treino digital sempre
+                        disponível</span></div>
+                <div class="feature-item"><i data-lucide="eye"></i><span>Exercícios com imagens anatômicas</span></div>
+                <div class="feature-item"><i data-lucide="repeat"></i><span>Controle de séries, repetições e
+                        carga</span></div>
+                <div class="feature-item"><i data-lucide="timer"></i><span>Timer de descanso entre as séries</span>
+                </div>
+                <div class="feature-item"><i data-lucide="history"></i><span>Histórico completo de treinos</span></div>
+                <div class="feature-item"><i data-lucide="trending-up"></i><span>Acompanhamento de progresso</span>
+                </div>
+                <div class="feature-item"><i data-lucide="calendar"></i><span>Organização semanal de treinos</span>
+                </div>
+                <div class="feature-item"><i data-lucide="users"></i><span>Integração entre aluno e instrutor</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="audience" class="section">
+        <div class="container">
+            <div class="audience-content">
+                <h2 class="section-title">Para quem é o MBOX?</h2>
+                <ul class="check-list">
+                    <li><i data-lucide="check-circle"></i> Para quem treina musculação</li>
+                    <li><i data-lucide="check-circle"></i> Para quem quer evoluir com constância</li>
+                    <li><i data-lucide="check-circle"></i> Para quem busca mais organização no treino</li>
+                    <li><i data-lucide="check-circle"></i> Para quem quer abandonar o papel</li>
+                    <li><i data-lucide="check-circle"></i> Para alunos que querem clareza</li>
+                    <li><i data-lucide="check-circle"></i> Para instrutores que querem acompanhamento real</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <section id="benefits" class="section bg-card">
+        <div class="container">
+            <h2 class="section-title text-center">Benefícios</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <h3>Foco Total</h3>
+                    <p>Mais foco durante o treino, sem distrações.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>Sem Erros</h3>
+                    <p>Menos erros e esquecimentos na execução.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>Resultados</h3>
+                    <p>Evolução clara e mensurável a cada semana.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>Motivação</h3>
+                    <p>Mais motivação ao ver seu progresso visualmente.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>Eficiência</h3>
+                    <p>Treinos mais organizados e eficientes.</p>
+                </div>
+                <div class="benefit-card">
+                    <h3>Modernidade</h3>
+                    <p>Experiência moderna e 100% intuitiva.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="reviews" class="section">
+        <div class="container text-center">
+            <h2 class="section-title">O que dizem sobre o MBOX</h2>
+            <p class="section-subtitle">Quem usa o MBOX treina com mais controle e confiança. Uma experiência pensada
+                para facilitar o dia a dia de alunos e instrutores.</p>
+            <div class="reviews-placeholder">
+                <div class="review-card">
+                    <p>"Mudou completamente meu treino. Não preciso mais andar com ficha de papel."</p><cite>- T.
+                        S.</cite>
+                </div>
+                <div class="review-card">
+                    <p>"A visualização do progresso me motivou a não faltar na academia."</p><cite>- R. M.</cite>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="cta" class="section cta-section">
+        <div class="container text-center">
+            <h2>Treinar bem é ter controle, constância e visão do seu progresso.</h2>
+            <p>Baixe o MBOX e leve seu treino para o próximo nível.</p>
+            <div class="cta-btns"><a href="#" class="btn btn-primary btn-lg">Baixar o app</a><a href="#"
+                    class="btn btn-outline btn-lg">Começar agora</a></div>
+        </div>
+    </section>
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo"><img src="assets/image2.jpg" alt="MBOX Logo" class="footer-logo-img" width="30"
+                    height="46" loading="lazy">
+                <p>MBOX © Todos os direitos reservados</p>
+            </div>
+            <div class="footer-links"><a href="#">Política de Privacidade</a><a href="#">Termos de Uso</a><a
+                    href="#">Contato</a></div>
+            <div class="footer-social"><a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a><a href="#"
+                    aria-label="Facebook"><i data-lucide="facebook"></i></a><a href="#" aria-label="Twitter"><i
+                        data-lucide="twitter"></i></a></div>
+        </div>
+    </footer><a href="https://wa.me/5567981715001?text=Oi%2C+vim+pelo+site+do+MBOX" target="_blank"
+        class="whatsapp-float" aria-label="Fale conosco no WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" width="32"
+            height="32" viewBox="0 0 24 24" fill="#ffffff">
+            <path
+                d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
+        </svg></a>
+    <script>lucide.createIcons();</script>
+</body>
+
+</html>
